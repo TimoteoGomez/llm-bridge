@@ -38,7 +38,7 @@ jobs:
       # uv creates the initial lockfile on this first bootstrap run.
       # Commit uv.lock locally, then switch this command to `uv sync --locked`.
       - name: Install project and development dependencies
-        run: uv sync --all-groups
+        run: uv sync --locked --all-groups
 
       - name: Lint
         run: uv run ruff check .
