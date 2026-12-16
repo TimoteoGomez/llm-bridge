@@ -1,6 +1,6 @@
 # Especificación inicial del repositorio — LLM Bridge
 
-- **Estado:** propuesta inicial
+- **Estado:** especificación inicial; H0 implementado parcialmente
 - **Fecha:** 16 de diciembre de 2026
 - **Versión del documento:** 0.1
 
@@ -218,3 +218,9 @@ El repositorio se publicará bajo MIT. Antes de hacerlo público debe añadirse 
 ## 15. Criterio de cierre del primer release
 
 La primera versión `0.1.0` podrá publicarse cuando se cumplan los criterios de aceptación del MVP definidos en `ARCHITECTURE.md`, se hayan probado los pasos de instalación desde un clon limpio y el repositorio no contenga credenciales ni datos privados.
+
+## 16. Estado de H0 — Bootstrap
+
+Se incorporaron `pyproject.toml`, `.python-version`, el paquete `src/llm_bridge`, configuración tipada y pruebas unitarias, además del workflow inicial de GitHub Actions. La suite de configuración pasó localmente.
+
+La generación de `uv.lock` debe completarse desde un entorno con acceso a PyPI mediante `uv lock`; el entorno de preparación no tenía resolución DNS hacia los índices externos. El lockfile no debe fabricarse manualmente. Una vez generado y versionado, CI debe exigir instalaciones bloqueadas (`uv sync --locked`).
